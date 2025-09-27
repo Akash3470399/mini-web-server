@@ -1,0 +1,62 @@
+Request Structure
+
+CR = '\r'
+LF = '\n'
+
+The normal procedure for parsing an HTTP message is to read the start-line into a structure, read each header field line into a hash table by field name until the empty line, and then use the parsed data to determine if a message body is expected. If a message body has been indicated, then it is read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
+
+
+line terminator for the start-line and fields is the sequence CRLF, a recipient MAY recognize a single LF as a line terminator and ignore any preceding CR.
+
+An HTTP/1.1 user agent MUST NOT preface or follow a request with an extra CRLF. If terminating the request message body with a line-ending is desired, then the user agent MUST count the terminating CRLF octets as part of the message body length.
+
+3.2. Request Target
+A client MUST send a Host header field (Section 7.2 of [HTTP]) in all HTTP/1.1 request messages. If the target URI includes an authority component, then a client MUST send a field value for Host that is identical to that authority component, excluding any userinfo subcomponent and its "@" delimiter (Section 4.2 of [HTTP]).
+
+status-line = HTTP-version SP status-code SP [ reason-phrase ]
+
+Each field line (Header) consists of a case-insensitive field name followed by a colon (":"), optional leading whitespace, the field line value, and optional trailing whitespace.
+
+
+FIELD LINE
+
+No whitespace is allowed between the field name and colon.
+A server MUST reject, with a response status code of 400 (Bad Request), any received request message that contains whitespace between a header field name and colon.
+
+A sender MUST NOT send a Content-Length header field in any message that contains a Transfer-Encoding header field.
+
+A server MAY reject a request that contains a message body but not a Content-Length by responding with 411 (Length Required).
+
+Persistence
+HTTP/1.1 defaults to the use of "persistent connections", allowing multiple requests and responses to be carried over a single connection. HTTP implementations SHOULD support persistent connections.
+
+A client that does not support persistent connections MUST send the "close" connection option in every request message.
+
+A server that does not support persistent connections MUST send the "close" connection option in every response message that does not have a 1xx (Informational) status code.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# findigs
+    - fmemopen()
+    - readline()
+
+
+
+## URI
+ -  The HTTP protocol does not place any a priori limit on the length of
+   a URI. Servers MUST be able to handle the URI of any resource they
+   serve, and SHOULD be able to handle URIs of unbounded length if they
+   provide GET-based forms that could generate such URIs. A server
+   SHOULD **return 414 (Request-URI Too Long) status** if a URI is longer
+   than the server can handle (see section 10.4.15). <br> <br> **http_URL = "http:" "//" host [ ":" port ] [ abs_path [ "?" query ]]**

@@ -1,0 +1,49 @@
+Server
+    - Configure Server
+    - Start Server
+    
+
+HTTP
+# Layers in application
+> ## Socket/Network communication  ↔️ http serialization ↔️ http 
+
+## Server
+- Init NetManager 
+- Receive Conection obj from **NetManager** for connection client
+- Create Request obj from Connection.in stream using **http serializers**
+- Handle Request obj and receive Response obj from **http**
+- Write Response obj to Connection.out using **http serializers**
+- Send message on Connection
+
+
+# Objects
+  > ## NetManager
+    > - Store sockets realated information like set
+    > - Used while creating **Message** with socket data and while sending **Message** over socket
+
+  > ## Message
+    > - Stores client network info, and 2 strems namely in and out
+    > - 
+
+  > ## Request
+    > sdhsod
+
+  > ## Some
+    > name here
+
+# Request Handler
+  - each endpoint have 4 request_handlers methods e.g. [get_rh, post_rh, delete_rh, patch_rh]
+
+
+# Server object
+  > server_init()
+  - create, bind and listen on socket  
+  - create and init server Connection obj return Server 
+
+  > server_run()
+  - Accept a connection and add it to connections table
+  - Monitor connections table and handle read/write of messages on it
+
+  > server_stop()
+  - free allocated resources and close the sockets
+

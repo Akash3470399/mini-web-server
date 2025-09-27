@@ -1,0 +1,4 @@
+- In read_from_ready_clients()
+    reading request of max size BUFLEN only (currently 1024)
+
+- better err handling is required
